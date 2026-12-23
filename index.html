@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр ЕГЭ (база) — геометрия</title>
+<style>
+  :root {
+    --blue:#1a4b8c; --light:#eef3fb; --green:#1e8e3e; --red:#d93025;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:'Segoe UI', Arial, sans-serif; margin:0; background:#f5f7fa; color:#222; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px; }
+  header { background:var(--blue); color:#fff; padding:22px 16px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:22px; }
+  header p { margin:0; font-size:14px; opacity:.9; }
+  .scorebox { background:#fff; border:2px solid var(--blue); border-radius:12px; padding:14px; margin:16px 0; text-align:center; }
+  .scorebox b { font-size:20px; }
+  .progress { height:10px; background:var(--light); border-radius:6px; margin-top:10px; overflow:hidden; }
+  .progress div { height:100%; width:0%; background:var(--green); transition:width .3s; }
+  section { background:#fff; border-radius:12px; padding:18px; margin-bottom:18px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  h2 { margin:0 0 4px; font-size:18px; color:var(--blue); }
+  .sub { margin:0 0 14px; font-size:13px; color:#666; }
+  .task { padding:10px 0; border-bottom:1px solid #eee; }
+  .task:last-of-type { border-bottom:none; }
+  .tno { display:inline-block; min-width:26px; font-weight:700; color:var(--blue); }
+  .trow { margin-top:6px; display:flex; align-items:center; gap:8px; padding-left:34px; }
+  .ans { width:120px; padding:7px 10px; border:2px solid #ccc; border-radius:8px; font-size:16px; }
+  .ans:focus { outline:none; border-color:var(--blue); }
+  .mark { font-weight:700; font-size:16px; }
+  .ok .ans { border-color:var(--green); }
+  .ok .mark { color:var(--green); }
+  .bad .ans { border-color:var(--red); }
+  .bad .mark { color:var(--red); }
+  .btn { border:none; border-radius:8px; padding:10px 18px; font-size:15px; cursor:pointer; margin:4px 6px 0 0; }
+  .check { background:var(--blue); color:#fff; }
+  .alt { background:#e8eef7; color:var(--blue); }
+  .keys { font-size:13px; color:#555; margin-top:8px; }
+  .hidden { display:none; }
+  footer { text-align:center; font-size:12px; color:#888; padding:10px 0 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Тренажёр ЕГЭ по математике (базовый уровень)</h1>
+  <p>Геометрия: планиметрия — 20 задач, стереометрия — 15 задач</p>
+</header>
+<div class="wrap">
+
+<div class="scorebox">
+  Решено верно: <b id="score">0</b> из <b id="total">35</b>
+  <div class="progress"><div id="bar"></div></div>
+</div>
+
+
+  <section id="planim">
+    <h2>Раздел 1. Планиметрия</h2>
+    <p class="sub">Площади, углы, окружность и круг. Задания 9, 10, 12 базового ЕГЭ</p>
+    
+      <div class="task" id="planim-t1">
+        <div class="tq"><span class="tno">1</span>Основание треугольника равно 12, высота, проведённая к этому основанию, равна 5. Найдите площадь треугольника.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a1" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m1"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t2">
+        <div class="tq"><span class="tno">2</span>Катеты прямоугольного треугольника равны 7 и 4. Найдите площадь этого треугольника.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a2" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m2"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t3">
+        <div class="tq"><span class="tno">3</span>Основание параллелограмма равно 9, высота, проведённая к нему, равна 4. Найдите площадь параллелограмма.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a3" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m3"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t4">
+        <div class="tq"><span class="tno">4</span>Основания трапеции равны 5 и 11, высота равна 6. Найдите площадь трапеции.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a4" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m4"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t5">
+        <div class="tq"><span class="tno">5</span>Диагонали ромба равны 10 и 12. Найдите площадь ромба.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a5" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m5"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t6">
+        <div class="tq"><span class="tno">6</span>Две стороны треугольника равны 8 и 12, а синус угла между ними равен 0,5. Найдите площадь треугольника.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a6" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m6"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t7">
+        <div class="tq"><span class="tno">7</span>Два угла треугольника равны 60° и 40°. Найдите третий угол треугольника (в градусах).</div>
+        <div class="trow">
+          <input class="ans" id="planim-a7" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m7"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t8">
+        <div class="tq"><span class="tno">8</span>Центральный угол окружности равен 100°. Найдите вписанный угол, опирающийся на ту же дугу (в градусах).</div>
+        <div class="trow">
+          <input class="ans" id="planim-a8" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m8"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t9">
+        <div class="tq"><span class="tno">9</span>Площадь треугольника равна 84. Найдите площадь треугольника, который отсекает средняя линия, соединяющая середины двух сторон.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a9" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m9"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t10">
+        <div class="tq"><span class="tno">10</span>Катеты прямоугольного треугольника равны 3 и 6. Найдите тангенс угла, противолежащего катету 6.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a10" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m10"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t11">
+        <div class="tq"><span class="tno">11</span>Радиус круга равен 5. В ответе укажите площадь круга, делённую на π.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a11" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m11"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t12">
+        <div class="tq"><span class="tno">12</span>Радиус окружности равен 7. В ответе укажите длину окружности, делённую на π.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a12" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m12"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t13">
+        <div class="tq"><span class="tno">13</span>Боковые стороны равнобедренного треугольника равны 5, основание равно 6. Найдите площадь треугольника.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a13" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m13"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t14">
+        <div class="tq"><span class="tno">14</span>Сторона ромба равна 6, один из углов равен 30°. Найдите площадь ромба.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a14" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m14"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t15">
+        <div class="tq"><span class="tno">15</span>Площадь квадрата равна 49. Найдите сторону квадрата.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a15" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m15"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t16">
+        <div class="tq"><span class="tno">16</span>Периметр прямоугольника равен 30, одна из его сторон равна 7. Найдите площадь прямоугольника.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a16" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m16"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t17">
+        <div class="tq"><span class="tno">17</span>Углы при основании равнобедренного треугольника равны 50°. Найдите угол при вершине (в градусах).</div>
+        <div class="trow">
+          <input class="ans" id="planim-a17" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m17"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t18">
+        <div class="tq"><span class="tno">18</span>Два угла треугольника равны 35° и 65°. Найдите внешний угол при третьей вершине (в градусах).</div>
+        <div class="trow">
+          <input class="ans" id="planim-a18" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m18"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t19">
+        <div class="tq"><span class="tno">19</span>Гипотенуза прямоугольного треугольника равна 13, один из катетов равен 5. Найдите второй катет.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a19" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m19"></span>
+        </div>
+      </div>
+      <div class="task" id="planim-t20">
+        <div class="tq"><span class="tno">20</span>Радиус круга равен 4, центральный угол сектора равен 90°. В ответе укажите площадь сектора, делённую на π.</div>
+        <div class="trow">
+          <input class="ans" id="planim-a20" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="planim-m20"></span>
+        </div>
+      </div>
+    <div class="secbtn"><button class="btn check" onclick="checkSection('planim', 20)">Проверить раздел</button></div>
+  </section>
+
+  <section id="stereo">
+    <h2>Раздел 2. Стереометрия</h2>
+    <p class="sub">Объёмы и поверхности многогранников и тел вращения. Задания 11, 13 базового ЕГЭ</p>
+    
+      <div class="task" id="stereo-t1">
+        <div class="tq"><span class="tno">1</span>Объём куба равен 8. Найдите его ребро.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a1" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m1"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t2">
+        <div class="tq"><span class="tno">2</span>Ребро куба равно 3. Найдите объём куба.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a2" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m2"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t3">
+        <div class="tq"><span class="tno">3</span>Два ребра прямоугольного параллелепипеда равны 4 и 5, а третье ребро равно 6. Найдите объём параллелепипеда.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a3" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m3"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t4">
+        <div class="tq"><span class="tno">4</span>Основание прямой призмы имеет площадь 15, высота призмы равна 4. Найдите объём призмы.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a4" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m4"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t5">
+        <div class="tq"><span class="tno">5</span>Площадь основания пирамиды равна 18, высота равна 7. Найдите объём пирамиды.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a5" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m5"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t6">
+        <div class="tq"><span class="tno">6</span>Радиус основания цилиндра равен 3, высота равна 5. В ответе укажите объём цилиндра, делённый на π.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a6" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m6"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t7">
+        <div class="tq"><span class="tno">7</span>Радиус основания конуса равен 2, высота равна 6. В ответе укажите объём конуса, делённый на π.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a7" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m7"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t8">
+        <div class="tq"><span class="tno">8</span>Радиус шара равен 3. В ответе укажите объём шара, делённый на π.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a8" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m8"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t9">
+        <div class="tq"><span class="tno">9</span>Во сколько раз увеличится объём куба, если его ребро увеличить в 3 раза?</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a9" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m9"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t10">
+        <div class="tq"><span class="tno">10</span>Радиус основания конуса увеличили в 2 раза, а высоту — в 3 раза. Во сколько раз увеличился объём конуса?</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a10" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m10"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t11">
+        <div class="tq"><span class="tno">11</span>Радиус основания цилиндра не изменили, а высоту увеличили в 4 раза. Во сколько раз увеличился объём цилиндра?</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a11" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m11"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t12">
+        <div class="tq"><span class="tno">12</span>Радиус шара увеличили в 2 раза. Во сколько раз увеличился объём шара?</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a12" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m12"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t13">
+        <div class="tq"><span class="tno">13</span>Объём прямоугольного параллелепипеда равен 60, два его ребра равны 3 и 4. Найдите третье ребро.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a13" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m13"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t14">
+        <div class="tq"><span class="tno">14</span>Площадь поверхности куба равна 54. Найдите его ребро.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a14" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m14"></span>
+        </div>
+      </div>
+      <div class="task" id="stereo-t15">
+        <div class="tq"><span class="tno">15</span>Объём пирамиды равен 24, высота равна 4. Найдите площадь основания пирамиды.</div>
+        <div class="trow">
+          <input class="ans" id="stereo-a15" type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ">
+          <span class="mark" id="stereo-m15"></span>
+        </div>
+      </div>
+    <div class="secbtn"><button class="btn check" onclick="checkSection('stereo', 15)">Проверить раздел</button></div>
+  </section>
+
+<div style="text-align:center">
+  <button class="btn check" onclick="checkAll()">Проверить всё</button>
+  <button class="btn alt" onclick="toggleKeys()">Показать / скрыть ответы</button>
+  <button class="btn alt" onclick="resetAll()">Очистить</button>
+</div>
+<div class="keys hidden" id="keys">
+  <b>Ответы.</b> Планиметрия: 30, 14, 36, 48, 60, 24, 80, 50, 21, 2, 25, 14, 12, 18, 7, 56, 80, 100, 12, 4.<br>
+  Стереометрия: 2, 27, 120, 60, 42, 45, 24, 36, 27, 6, 4, 8, 5, 3, 18.
+</div>
+
+<footer>Для самопроверки. Десятичную дробь можно вводить и через точку, и через запятую.</footer>
+</div>
+
+<script>
+const ANSWERS = {'planim': ['30', '14', '36', '48', '60', '24', '80', '50', '21', '2', '25', '14', '12', '18', '7', '56', '80', '100', '12', '4'], 'stereo': ['2', '27', '120', '60', '42', '45', '24', '36', '27', '6', '4', '8', '5', '3', '18']};
+
+function parseNum(s) {
+  if (!s) return null;
+  s = s.trim().replace(',', '.');
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return parseFloat(s);
+}
+
+function checkOne(sec, i) {
+  const ans = ANSWERS[sec][i - 1];
+  const val = parseNum(document.getElementById(sec + '-a' + i).value);
+  const task = document.getElementById(sec + '-t' + i);
+  const mark = document.getElementById(sec + '-m' + i);
+  if (val === null) {
+    task.className = 'task'; mark.textContent = '— введите число'; 
+  } else if (Math.abs(val - parseFloat(ans)) < 0.001) {
+    task.className = 'task ok'; mark.textContent = '✓';
+  } else {
+    task.className = 'task bad'; mark.textContent = '✗ верно: ' + ans;
+  }
+}
+
+function updateScore() {
+  let ok = 0;
+  for (const sec in ANSWERS) {
+    ANSWERS[sec].forEach((a, idx) => {
+      if (document.getElementById(sec + '-t' + (idx + 1)).classList.contains('ok')) ok++;
+    });
+  }
+  const total = 35;
+  document.getElementById('score').textContent = ok;
+  document.getElementById('bar').style.width = (100 * ok / total) + '%';
+}
+
+function checkSection(sec, n) {
+  for (let i = 1; i <= n; i++) checkOne(sec, i);
+  updateScore();
+}
+
+function checkAll() {
+  for (const sec in ANSWERS) checkSection(sec, ANSWERS[sec].length);
+}
+
+function toggleKeys() {
+  document.getElementById('keys').classList.toggle('hidden');
+}
+
+function resetAll() {
+  for (const sec in ANSWERS) {
+    ANSWERS[sec].forEach((a, idx) => {
+      document.getElementById(sec + '-a' + (idx + 1)).value = '';
+      document.getElementById(sec + '-t' + (idx + 1)).className = 'task';
+      document.getElementById(sec + '-m' + (idx + 1)).textContent = '';
+    });
+  }
+  document.getElementById('keys').classList.add('hidden');
+  updateScore();
+}
+
+document.getElementById('total').textContent = 35;
+Array.from(document.querySelectorAll('.ans')).forEach(inp => {
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkAll();
+  });
+});
+</script>
+</body>
+</html>
